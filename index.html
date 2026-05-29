@@ -144,109 +144,111 @@
 
     </div>
 
-    <script type="module">
+   ```javascript
+<script type="module">
 
-        import { createClient }
-            from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
+import { createClient }
+from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm';
 
-        /* =========================
-        SUPABASE
-        ========================= */
+/* =========================
+SUPABASE
+========================= */
 
-        const SUPABASE_URL =
-            'https://wsrwidfvcrmppayfbqel.supabase.co';
+const SUPABASE_URL =
+'https://wsrwidfvcrmppayfbqel.supabase.co';
 
-        const SUPABASE_KEY =
-            'sb_publishable_ujQvwUEUXp7_-enFhO2awQ_hoJHa6Mg';
+const SUPABASE_KEY =
+'sb_publishable_ujQvwUEUXp7_-enFhO2awQ_hoJHa6Mg';
 
-        const BUCKET = 'school-files';
+const BUCKET = 'school-files';
 
-        const supabase = createClient(
-            SUPABASE_URL,
-            SUPABASE_KEY
-        );
+const supabase =
+createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
 
-        /* =========================
-        ELEMENTS
-        ========================= */
+/* =========================
+ELEMENTS
+========================= */
 
-        const subjectsContainer =
-            document.getElementById('subjects-container');
+const subjectsContainer =
+document.getElementById('subjects-container');
 
-        const levelTitle =
-            document.getElementById('level-title');
+const levelTitle =
+document.getElementById('level-title');
 
-        const searchInput =
-            document.getElementById('search-input');
+const searchInput =
+document.getElementById('search-input');
 
-        /* =========================
-        SUBJECTS
-        ========================= */
+/* =========================
+SUBJECTS
+========================= */
 
-        const subjectsByLevel = {
+const subjectsByLevel = {
 
-            'السنة الأولى': [
-                'الرياضيات',
-                'اللغة العربية',
-                'الإيقاظ العلمي'
-            ],
+'السنة الأولى':[
+'الرياضيات',
+'اللغة العربية',
+'الإيقاظ العلمي'
+],
 
-            'السنة الثانية': [
-                'الرياضيات',
-                'اللغة العربية',
-                'الإيقاظ العلمي'
-            ],
+'السنة الثانية':[
+'الرياضيات',
+'اللغة العربية',
+'الإيقاظ العلمي'
+],
 
-            'السنة الثالثة': [
-                'الرياضيات',
-                'اللغة العربية',
-                'الفرنسية',
-                'الإيقاظ العلمي'
-            ],
+'السنة الثالثة':[
+'الرياضيات',
+'اللغة العربية',
+'الفرنسية',
+'الإيقاظ العلمي'
+],
 
-            'السنة الرابعة': [
-                'الرياضيات',
-                'اللغة العربية',
-                'الفرنسية',
-                'الإيقاظ العلمي'
-            ],
+'السنة الرابعة':[
+'الرياضيات',
+'اللغة العربية',
+'الفرنسية',
+'الإيقاظ العلمي'
+],
 
-            'السنة الخامسة': [
-                'الرياضيات',
-                'اللغة العربية',
-                'الفرنسية',
-                'الإيقاظ العلمي'
-            ],
+'السنة الخامسة':[
+'الرياضيات',
+'اللغة العربية',
+'الفرنسية',
+'الإيقاظ العلمي'
+],
 
-            'السنة السادسة': [
-                'الرياضيات',
-                'اللغة العربية',
-                'الفرنسية',
-                'الإيقاظ العلمي'
-            ]
+'السنة السادسة':[
+'الرياضيات',
+'اللغة العربية',
+'الفرنسية',
+'الإيقاظ العلمي'
+]
 
-        };
+};
 
-        /* =========================
-        CLEAN TEXT
-        ========================= */
+/* =========================
+CLEAN
+========================= */
 
-        function cleanText(text) {
+function cleanText(text){
 
-            return text
-                .replace(/[^\u0600-\u06FF\w\s-]/g, '')
-                .replace(/\s+/g, '-')
-                .trim();
+return text
+.replace(/[^\u0600-\u06FF\w\s-]/g,'')
+.replace(/\s+/g,'-')
+.trim();
 
-        }
+}
 
-        /* =========================
-        CARD
-        ========================= */
+/* =========================
+CARD
+========================= */
 
-        function createCard(subject, color) {
+function createCard(subject,color){
 
-            return `
+return `
 
 <div class="card bg-white rounded-[30px] p-5 shadow-xl border">
 
@@ -310,54 +312,49 @@ ${subject}
 
 `;
 
-        }
+}
 
-        /* =========================
-        RENDER
-        ========================= */
+/* =========================
+RENDER
+========================= */
 
-      ```javascript
 window.renderSubjects = function(level){
 
 try{
 
 level = String(level).trim();
 
-levelTitle.innerText = `✨ ${ level } ✨`;
+levelTitle.innerText =
+`✨ ${level} ✨`;
 
 subjectsContainer.innerHTML = '';
 
 let search =
-searchInput.value
-.trim();
+searchInput.value.trim();
 
 const subjects =
-Array.isArray(subjectsByLevel[level])
-? subjectsByLevel[level]
-: [];
-
-const filteredSubjects =
-subjects.filter(subject =>
+(subjectsByLevel[level] || [])
+.filter(subject =>
 subject.includes(search)
 );
 
-if(filteredSubjects.length === 0){
+if(subjects.length === 0){
 
 subjectsContainer.innerHTML = `
-            < div class="col-span-full text-center" >
+<div class="col-span-full text-center">
 
-                <h2 class="text-4xl font-black text-red-500">
-                    لا توجد مواد
-                </h2>
+<h2 class="text-4xl font-black text-red-500">
+لا توجد مواد
+</h2>
 
-</div >
-            `;
+</div>
+`;
 
 return;
 
 }
 
-filteredSubjects.forEach(subject=>{
+subjects.forEach(subject=>{
 
 let color = 'text-blue-700';
 
@@ -389,164 +386,148 @@ catch(error){
 
 console.error(error);
 
-subjectsContainer.innerHTML = `
-            < div class="col-span-full text-center" >
-
-                <h2 class="text-3xl font-black text-red-500">
-                    حدث خطأ في تحميل المواد
-                </h2>
-
-</div >
-            `;
-
 }
 
 }
 
-        /* =========================
-        SEARCH
-        ========================= */
+/* =========================
+SEARCH
+========================= */
 
-        searchInput.addEventListener('input', () => {
+searchInput.addEventListener('input',()=>{
 
-            const level =
-                levelTitle.innerText
-                    .replace('✨', '')
-                    .replace('✨', '')
-                    .trim();
+const level =
+levelTitle.innerText
+.replaceAll('✨','')
+.trim();
 
-            renderSubjects(level);
+renderSubjects(level);
 
-        });
+});
 
-        /* =========================
-        UPLOAD
-        ========================= */
+/* =========================
+UPLOAD
+========================= */
 
-        function attachUploadEvents() {
+function attachUploadEvents(){
 
-            document
-                .querySelectorAll('.upload-btn')
-                .forEach(button => {
+document
+.querySelectorAll('.upload-btn')
+.forEach(button=>{
 
-                    button.onclick = null;
+button.onclick = null;
 
-                    button.addEventListener(
-                        'click',
-                        () => {
+button.addEventListener(
+'click',
+()=>{
 
-                            const input =
-                                document.createElement('input');
+const input =
+document.createElement('input');
 
-                            input.type = 'file';
+input.type = 'file';
 
-                            input.accept = `
-.pdf,
-.doc,
-.docx,
-.png,
-.jpg,
-.jpeg,
-.mp4
-`;
+input.accept =
+'.pdf,.doc,.docx,.png,.jpg,.jpeg,.mp4';
 
-                            input.onchange = async (e) => {
+input.onchange = async(e)=>{
 
-                                const file =
-                                    e.target.files[0];
+const file =
+e.target.files[0];
 
-                                if (!file) return;
+if(!file) return;
 
-                                button.disabled = true;
+button.disabled = true;
 
-                                button.innerText =
-                                    'جاري الرفع...';
+button.innerText =
+'جاري الرفع...';
 
-                                try {
+try{
 
-                                    const subjectName =
-                                        button
-                                            .closest('.card')
-                                            .querySelector('h2')
-                                            .textContent
-                                            .trim();
+const subjectName =
+button
+.closest('.card')
+.querySelector('h2')
+.textContent
+.trim();
 
-                                    const folderName =
-                                        button
-                                            .parentElement
-                                            .querySelector('h3')
-                                    textContent
-                                        .trim();
+const folderName =
+button
+.parentElement
+.querySelector('h3')
+.textContent
+.trim();
 
-                                    const cleanSubject =
-                                        cleanText(subjectName);
+const cleanSubject =
+cleanText(subjectName);
 
-                                    const cleanFolder =
-                                        cleanText(folderName);
+const cleanFolder =
+cleanText(folderName);
 
-                                    const cleanFile =
-                                        file.name.replace(/[^\w.-]/g, '_');
+const cleanFile =
+file.name.replace(/[^\w.-]/g,'_');
 
-                                    const path =
-                                        `${cleanSubject}/${cleanFolder}/${Date.now()}-${cleanFile}`;
+const path =
+`${cleanSubject}/${cleanFolder}/${Date.now()}-${cleanFile}`;
 
-                                    const { error } =
-                                        await supabase.storage
-                                            .from(BUCKET)
-                                            .upload(
-                                                path,
-                                                file,
-                                                {
-                                                    upsert: true,
-                                                    contentType: file.type
-                                                }
-                                            );
+const { error } =
+await supabase.storage
+.from(BUCKET)
+.upload(
+path,
+file,
+{
+upsert:true,
+contentType:file.type
+}
+);
 
-                                    if (error) {
+if(error){
 
-                                        alert(error.message);
+console.error(error);
 
-                                        button.disabled = false;
-                                        button.innerText = 'رفع';
+alert(error.message);
 
-                                        return;
+button.disabled = false;
+button.innerText = 'رفع';
 
-                                    }
+return;
 
-                                    alert('تم رفع الملف بنجاح');
+}
 
-                                    button.disabled = false;
-                                    button.innerText = 'رفع';
+alert('تم رفع الملف بنجاح');
 
-                                }
-                                catch (err) {
+button.disabled = false;
+button.innerText = 'رفع';
 
-                                    console.error(err);
+}
+catch(err){
 
-                                    alert('فشل رفع الملف');
+console.error(err);
 
-                                    button.disabled = false;
-                                    button.innerText = 'رفع';
+alert('فشل رفع الملف');
 
-                                }
+button.disabled = false;
+button.innerText = 'رفع';
 
-                            };
+}
 
-                            input.click();
+};
 
-                        });
+input.click();
 
-                });
+});
 
-        }
+});
 
-        /* =========================
-        START
-        ========================= */
+}
 
-        renderSubjects('السنة الأولى');
+/* =========================
+START
+========================= */
 
-    </script>
+renderSubjects('السنة الأولى');
+
+</script>
 
 </body>
 
